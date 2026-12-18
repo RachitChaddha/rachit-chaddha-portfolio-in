@@ -1,17 +1,33 @@
 # Rachit Chaddha — Portfolio
 
-A spacious, minimalist, white-background portfolio built with Next.js, React, TypeScript and CSS. The structure is inspired by the clean editorial layout of Tanishq Tyagi's portfolio, with a restrained blue-violet accent on the primary and outlined buttons.
+Editorial Next.js portfolio for Rachit Chaddha (Data Engineer). Built with Next.js App Router, React, TypeScript, and CSS — zero extra animation libraries.
 
-## Run locally
-1. Install Node.js 20.9 or later.
-2. Run `npm install`.
-3. Run `npm run dev` and open http://localhost:3000.
+## Features
+- Predominantly white (`#FFFFFF`) editorial design with charcoal typography (`#202020`), selective violet (`#7654D6`), and playful yellow (`#F3C943`) accents.
+- Animated curved yellow underline with three bulb-like decorative strokes under the name (draws on load, gently bounces on hover).
+- Original interactive yellow mascot holding a teddy bear (idle float, occasional waving hand, blinking, teddy hug, cursor tracking, click greetings, reduced-motion safe).
+- Subtle cursor-reactive white-and-silver (`#E9E9EF`) chessboard background that fades cleanly back to plain white when idle and disables on touch devices.
+- Minimal navigation (`About`, `Skills`, `Experience`, `Contact`, `Let's Connect`) with project impact woven into Experience.
+- Redacted downloadable resume (`public/resume.pdf`) with zero phone numbers anywhere on the site or metadata.
 
-## Before deploying
-- The downloadable resume is in `public/resume.pdf`; the phone number has been redacted.
-- The website intentionally does not display a phone number.
-- LinkedIn and email links are populated. No GitHub profile link is shown because a profile URL was not provided.
-- Review all wording and dates before publishing.
+## Local Development
+```bash
+npm install
+npm run dev
+```
+Open http://localhost:3000.
 
-## Deploy
-Push this folder to GitHub and import the repository into Vercel using the default Next.js settings.
+## Production Check
+```bash
+npm run build
+```
+
+## Deploy to Vercel via GitHub
+1. Replace the files in your repository with the contents of this folder (keeping `.git` intact).
+2. Commit and push to `main`:
+   ```bash
+   git add .
+   git commit -m "Redesign portfolio with playful hero, animated mascot, and chessboard cursor effect"
+   git push origin main
+   ```
+3. Vercel detects the push and automatically rebuilds and redeploys using default Next.js settings.
