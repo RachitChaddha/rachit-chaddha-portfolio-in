@@ -312,17 +312,23 @@ a {
   background: var(--violet-soft);
 }
 
-/* SCROLL REVEAL */
+/* SCROLL REVEAL — dramatic blur + scale + directional slide */
 .reveal-block {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(7px);
+  will-change: transform, opacity, filter;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.16, 1.18, 0.3, 1),
+    filter 0.65s ease-out;
 }
-
+.reveal-up { transform: translateY(42px) scale(0.95); }
+.reveal-left { transform: translateX(-44px) translateY(16px) scale(0.96); }
+.reveal-right { transform: translateX(44px) translateY(16px) scale(0.96); }
+.reveal-zoom { transform: translateY(28px) scale(0.86); }
 .reveal-block.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* HERO */
@@ -812,10 +818,27 @@ a {
 
 .experience-meta time {
   display: inline-block;
-  margin-left: 44px;
+  margin-top: 8px;
   font-size: 12.5px;
   color: var(--muted);
 }
+.company-logo-pill {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 4px 8px;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+}
+.company-logo-img {
+  display: block;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+}
+.company-logo-indium { height: 22px; }
+.company-logo-g24 { height: 28px; }
+.experience-meta time { margin-left: 0; margin-top: 8px; }
 
 .experience-detail ul {
   margin: 0;
@@ -1087,14 +1110,14 @@ a {
   color: var(--violet);
 }
 
-/* ROCKET SCROLLER */
+/* ROCKET SCROLLER — takeoff fire, smoke puffs, flip & landing bounce */
 .rocket-scroller {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 40;
-  width: 52px;
-  height: 52px;
+  width: 58px;
+  height: 58px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -1104,11 +1127,11 @@ a {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
   opacity: 0;
-  transform: translateY(18px) scale(0.85);
+  transform: translateY(24px) scale(0.75);
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+  transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
     background 0.2s ease, color 0.2s ease;
 }
 
@@ -1116,6 +1139,19 @@ a {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
+}
+
+.rocket-shockwave {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2.5px solid var(--yellow);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rocket-scroller.is-landing .rocket-shockwave {
+  animation: shockwave-ring 0.52s ease-out;
 }
 
 .rocket-ring {
@@ -1145,7 +1181,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .rocket-scroller.is-down .rocket-body-wrap {
@@ -1153,26 +1189,95 @@ a {
 }
 
 .rocket-scroller:hover .rocket-body-wrap {
-  transform: rotate(0deg) translateY(-2px);
+  transform: rotate(0deg) translateY(-3px) scale(1.06);
+}
+
+.rocket-scroller.is-landing .rocket-body-wrap {
+  animation: rocket-land 0.5s cubic-bezier(0.22, 1.5, 0.36, 1);
 }
 
 .rocket-scroller.is-launching .rocket-body-wrap {
-  animation: rocket-liftoff 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: rocket-liftoff 0.8s cubic-bezier(0.42, 0, 0.2, 1);
 }
 
-.rocket-flame {
+/* Flame thrust layers */
+.rocket-flame-outer,
+.rocket-flame-inner {
   transform-box: fill-box;
   transform-origin: center top;
-  animation: flame-flicker 0.35s ease-in-out infinite alternate;
+  opacity: 0.45;
+  transform: scaleY(0.55);
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-@keyframes flame-flicker {
-  from { transform: scaleY(0.85); opacity: 0.8; }
-  to { transform: scaleY(1.22); opacity: 1; }
+.rocket-scroller.is-firing .rocket-flame-outer,
+.rocket-scroller:hover .rocket-flame-outer,
+.rocket-scroller.is-launching .rocket-flame-outer {
+  opacity: 1;
+  animation: flame-blast-outer 0.18s ease-in-out infinite alternate;
+}
+
+.rocket-scroller.is-firing .rocket-flame-inner,
+.rocket-scroller:hover .rocket-flame-inner,
+.rocket-scroller.is-launching .rocket-flame-inner {
+  opacity: 1;
+  animation: flame-blast-inner 0.14s ease-in-out infinite alternate;
+}
+
+/* Smoke puffs trailing behind thruster */
+.rocket-smoke {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(180, 184, 204, 0.72);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rocket-scroller.is-firing .rocket-smoke,
+.rocket-scroller.is-launching .rocket-smoke {
+  animation: smoke-puff 0.55s ease-out infinite;
+}
+.rocket-smoke.smoke-2 { margin-left: -9px; animation-delay: 0.16s !important; }
+.rocket-smoke.smoke-3 { margin-left: 4px; animation-delay: 0.32s !important; }
+
+@keyframes flame-blast-outer {
+  from { transform: scaleY(1.0) scaleX(0.95); }
+  to { transform: scaleY(1.65) scaleX(1.18); }
+}
+
+@keyframes flame-blast-inner {
+  from { transform: scaleY(0.95) scaleX(0.92); }
+  to { transform: scaleY(1.42) scaleX(1.1); }
+}
+
+@keyframes smoke-puff {
+  0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.85; }
+  100% { transform: translate(-50%, 18px) scale(2.1); opacity: 0; }
+}
+
+@keyframes shockwave-ring {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+@keyframes rocket-land {
+  0% { transform: translateY(-6px) scale(1.06); }
+  40% { transform: translateY(5px) scale(0.92); }
+  70% { transform: translateY(-2px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
 }
 
 @keyframes rocket-liftoff {
   0% { transform: translateY(0) scale(1); }
+  18% { transform: translateY(6px) scale(0.9, 0.94); }
+  45% { transform: translateY(-10px) scale(1.08); opacity: 1; }
+  80% { transform: translateY(-48px) scale(1.12); opacity: 0.15; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
   25% { transform: translateY(4px) scale(0.95); }
   75% { transform: translateY(-26px) scale(1.08); opacity: 0.4; }
   100% { transform: translateY(0) scale(1); opacity: 1; }
@@ -1183,8 +1288,8 @@ a {
   html { scroll-behavior: auto; }
   .swoosh-path { stroke-dashoffset: 0 !important; animation: none !important; }
   .swoosh-bulbs .bulb { opacity: 1 !important; animation: none !important; }
-  .reveal-block { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .mascot-float, .mascot-wave, .mascot-eye, .mascot-teddy, .mascot-bubble, .rocket-flame { animation: none !important; }
+  .reveal-block { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+  .mascot-float, .mascot-wave, .mascot-eye, .mascot-teddy, .mascot-bubble, .rocket-flame-outer, .rocket-flame-inner, .rocket-smoke, .rocket-shockwave { animation: none !important; }
   .mascot-parallax, .mascot-pupil { transform: none !important; transition: none !important; }
 }
 
@@ -1208,7 +1313,7 @@ a {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .experience-meta time { margin-left: 44px; }
+  .experience-meta time { margin-left: 0; }
   .contact-grid {
     flex-direction: column;
     align-items: flex-start;
@@ -1264,7 +1369,7 @@ a {
     gap: 10px;
     padding: 22px 0;
   }
-  .experience-meta time { margin-left: 44px; }
+  .experience-meta time { margin-left: 0; }
   .edu-row {
     flex-direction: column;
     align-items: flex-start;

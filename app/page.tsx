@@ -132,41 +132,23 @@ const achievements = [
 function CompanyLogo({ id }: { id: string }) {
   if (id === "indium") {
     return (
-      <span className="company-logo logo-indium" aria-hidden="true" title="Indium (Uber)">
-        <svg viewBox="0 0 44 44" width="38" height="38" fill="none">
-          <rect width="44" height="44" rx="10" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="1.5" />
-          <text
-            x="22"
-            y="25.5"
-            textAnchor="middle"
-            fill="#171717"
-            fontSize="8.8"
-            fontWeight="800"
-            fontFamily="system-ui, -apple-system, sans-serif"
-            letterSpacing="0.2"
-          >
-            IN
-            <tspan fill="#F15A24">D</tspan>
-            IUM
-          </text>
-          <rect x="6" y="29" width="32" height="1.8" rx="0.9" fill="#F15A24" opacity="0.85" />
-        </svg>
+      <span className="company-logo company-logo-pill" title="Indium (Uber)">
+        <img
+          src="/logos/indium.png"
+          alt="Indium logo"
+          className="company-logo-img company-logo-indium"
+        />
       </span>
     );
   }
   if (id === "games24x7") {
     return (
-      <span className="company-logo logo-g24" aria-hidden="true" title="Games24x7">
-        <svg viewBox="0 0 44 44" width="38" height="38" fill="none">
-          <rect width="44" height="44" rx="10" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="1.5" />
-          {/* Top orange chevron / diamond */}
-          <path d="M22 9.5L32.5 15.8L28.8 18L22 13.9L15.2 18L11.5 15.8L22 9.5Z" fill="#F26522" />
-          <path d="M22 14.8L27.5 18L22 21.2L16.5 18L22 14.8Z" fill="#F26522" opacity="0.92" />
-          {/* Middle orange fold */}
-          <path d="M11.5 20.6L22 26.9L32.5 20.6L32.5 24.4L22 30.7L11.5 24.4Z" fill="#0B3D91" />
-          {/* Bottom blue fold */}
-          <path d="M11.5 26.7L22 33L32.5 26.7L32.5 30L22 36.2L11.5 30Z" fill="#0B3D91" opacity="0.85" />
-        </svg>
+      <span className="company-logo company-logo-pill" title="Games24x7">
+        <img
+          src="/logos/games24x7.png"
+          alt="Games24x7 logo"
+          className="company-logo-img company-logo-g24"
+        />
       </span>
     );
   }
@@ -174,7 +156,6 @@ function CompanyLogo({ id }: { id: string }) {
     <span className="company-logo logo-fi" aria-hidden="true" title="Fi Money">
       <svg viewBox="0 0 44 44" width="38" height="38" fill="none">
         <rect width="44" height="44" rx="10" fill="#00B89F" />
-        {/* Stylized geometric Fi mark */}
         <path
           d="M12.5 15.5C12.5 13.8 13.8 12.5 15.5 12.5H27.2V17.4H17.8V20.5H24.2V25H17.8V31.5H12.5V15.5Z"
           fill="#FFFFFF"
@@ -521,7 +502,7 @@ export default function Home() {
 
             <div className="experience-list">
               {experience.map((job, idx) => (
-                <ScrollReveal key={job.company} delay={idx * 70}>
+                <ScrollReveal key={job.company} delay={idx * 90} variant={idx % 2 === 0 ? "left" : "right"}>
                   <article className="experience-row">
                     <span className="experience-index">0{idx + 1}</span>
                     <div className="experience-content">
@@ -573,7 +554,7 @@ export default function Home() {
 
             <div className="skills-grid">
               {skillGroups.map((group, idx) => (
-                <ScrollReveal key={group.title} delay={idx * 50}>
+                <ScrollReveal key={group.title} delay={idx * 65} variant="zoom">
                   <div className="skill-card">
                     <h3>{group.title}</h3>
                     <div className="skill-items">
@@ -606,7 +587,7 @@ export default function Home() {
 
             <div className="achievements-grid">
               {achievements.map((item, idx) => (
-                <ScrollReveal key={item.title} delay={idx * 45}>
+                <ScrollReveal key={item.title} delay={idx * 60} variant={idx % 2 === 0 ? "left" : "right"}>
                   <article className="achievement-row">
                     <div>
                       <h3>{item.title}</h3>

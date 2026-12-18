@@ -2,14 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 
+type RevealVariant = "up" | "left" | "right" | "zoom";
+
 export default function ScrollReveal({
   children,
   className = "",
   delay = 0,
+  variant = "up",
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  variant?: RevealVariant;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -31,7 +35,7 @@ export default function ScrollReveal({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
     );
 
     observer.observe(el);
@@ -41,7 +45,9 @@ export default function ScrollReveal({
   return (
     <div
       ref={ref}
-      className={`reveal-block ${visible ? "is-visible" : ""} ${className}`}
+      className={`reveal-block reveal-${variant} ${
+        visible ? "is-visible" : ""
+      } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
