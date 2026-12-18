@@ -1,33 +1,23 @@
 # Rachit Chaddha — Portfolio
 
-Editorial Next.js portfolio for Rachit Chaddha (Data Engineer). Built with Next.js App Router, React, TypeScript, and CSS — zero extra animation libraries.
+Editorial Next.js portfolio for Rachit Chaddha (Data Engineer · Hyderabad, India). Built with Next.js App Router, React, TypeScript, and CSS — zero extra animation libraries.
 
 ## Features
-- Predominantly white (`#FFFFFF`) editorial design with charcoal typography (`#202020`), selective violet (`#7654D6`), and playful yellow (`#F3C943`) accents.
-- Animated curved yellow underline with three bulb-like decorative strokes under the name (draws on load, gently bounces on hover).
-- Original interactive yellow mascot holding a teddy bear (idle float, occasional waving hand, blinking, teddy hug, cursor tracking, click greetings, reduced-motion safe).
-- Subtle cursor-reactive white-and-silver (`#E9E9EF`) chessboard background that fades cleanly back to plain white when idle and disables on touch devices.
-- Minimal navigation (`About`, `Skills`, `Experience`, `Contact`, `Let's Connect`) with project impact woven into Experience.
-- Redacted downloadable resume (`public/resume.pdf`) with zero phone numbers anywhere on the site or metadata.
+- Light (`#FFFFFF`) & Dark theme toggle persisted in `localStorage`.
+- Header with RC monogram, `Rachit Chaddha`, `Data Engineer · Hyderabad, India`, clean navigation (`Education`, `Experience`, `Skills`, `Awards`, `Contact`), and `Let's Connect`.
+- Animated curved yellow underline with three bulb-like decorative strokes under the violet name (`Rachit Chaddha`).
+- Original interactive yellow mascot holding a teddy bear (float, wave, blink, hug, cursor gaze, click greetings).
+- Cursor-reactive white-and-silver (`#E9E9EF`) chessboard background that fades cleanly when idle and disables on touch devices.
+- Company logo badges in Experience (`Indium / Uber`, `Games24x7`, `Fi Money`), `AWS S3` added to Indium, `Kafka` removed from Games24x7.
+- Compact 3×2 Skills grid including `Amazon S3` with smooth violet hover highlights on all skill/tag pills.
+- `Awards & Bounties` with trophy icon, yellow crown doodle, verified Databricks credential link, and LeetCode link (`1,500+ DSA problems across different platforms`).
+- Rounded-square Gmail, LinkedIn, and LeetCode icon buttons in Contact, redacted downloadable resume (`public/resume.pdf`), zero phone numbers.
+- Scroll-reveal entrance animations and a floating Rocket scroll-progress/direction button.
 
-## Local Development
+## Local Development & Vercel Deploy
 ```bash
 npm install
+npm run build
 npm run dev
 ```
-Open http://localhost:3000.
-
-## Production Check
-```bash
-npm run build
-```
-
-## Deploy to Vercel via GitHub
-1. Replace the files in your repository with the contents of this folder (keeping `.git` intact).
-2. Commit and push to `main`:
-   ```bash
-   git add .
-   git commit -m "Redesign portfolio with playful hero, animated mascot, and chessboard cursor effect"
-   git push origin main
-   ```
-3. Vercel detects the push and automatically rebuilds and redeploys using default Next.js settings.
+Push to `main` on `https://github.com/RachitChaddha/rachit-chaddha-portfolio-in` to auto-redeploy on Vercel.
